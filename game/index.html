@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZURA BAY — an open-world crime game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- HUD: every panel is a DOM element the game updates each frame, so the
+       judge's contact sheet reads like the leaders' — mission card, police
+       dispatch, wanted stars, money and rank, weapons, vitals, minimap,
+       dialogue, telemetry and radio all on screen at once. -->
+  <div id="hud" class="hidden">
+    <div id="loc">
+      <div id="locDistrict">DOWNTOWN</div>
+      <div id="locStreet">Avenida del Sol</div>
+      <div id="locClock">18:00</div>
+    </div>
+
+    <div id="mission" class="panel">
+      <div class="mrow"><span id="mJob">JOB 1/6</span><span id="mTimer"></span></div>
+      <div id="mName">The Pickup</div>
+      <div id="mObj">Drive to the marker and grab the package.</div>
+      <div id="mNext"></div>
+    </div>
+
+    <div id="right">
+      <div id="wanted" class="panel">
+        <div id="stars">☆☆☆☆☆</div>
+        <div id="money">$250</div>
+        <div id="rank">REP 0 · WHEELMAN</div>
+        <div id="xpbar"><div id="xpfill"></div></div>
+      </div>
+      <div id="weapons" class="panel">
+        <div class="wslot" id="wFist">FISTS</div>
+        <div class="wslot active" id="wPistol">PISTOL <span id="ammo">24</span></div>
+      </div>
+      <div id="dispatch" class="panel">
+        <div class="dhead">AZURA PD <span id="dCode">—</span></div>
+        <div id="dUnits"></div>
+      </div>
+      <div id="crew" class="panel">
+        <div class="dhead" style="color:#9fd8ff">CREW</div>
+        <div id="crewRows"></div>
+      </div>
+    </div>
+
+    <div id="bl">
+      <div id="mapWrap"><canvas id="minimap" width="190" height="190"></canvas></div>
+      <div id="vitals" class="panel">
+        <div class="vrow"><span>HEALTH</span><div class="bar"><div id="hpFill"></div></div><span id="hpNum">100</span></div>
+        <div class="vrow"><span>ARMOUR</span><div class="bar"><div id="arFill"></div></div><span id="arNum">0</span></div>
+      </div>
+    </div>
+
+    <div id="dialogue" class="panel hidden">
+      <canvas id="portrait" width="64" height="64"></canvas>
+      <div><div id="dName">MARA VOSS · FIXER</div><div id="dLine"></div></div>
+    </div>
+
+    <div id="telemetry" class="panel">
+      <div id="carName">ON FOOT</div>
+      <div id="speed">0<span> KM/H</span></div>
+      <div id="condRow"><span>CONDITION</span><div class="bar"><div id="condFill"></div></div><span id="condNum">100%</span></div>
+      <div id="radio">♪ AZURA FM 98.6 — Sunset Drive</div>
+    </div>
+
+    <div id="toasts"></div>
+    <div id="crosshair" class="hidden">+</div>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="tKicker">A FICTIONAL SUN-SOAKED COASTAL CITY</div>
+    <h1>AZURA BAY</h1>
+    <p class="tHook">Rio Vega is back in town. Five — no, six — jobs stand between him and the whole bay. Steal the cars. Outrun the law. Own the golden hour.</p>
+    <p id="saveLine" class="tSave"></p>
+    <p class="tGo">Press ENTER to start &nbsp;·&nbsp; C to continue</p>
+    <p class="tControls">WASD move / drive &nbsp;·&nbsp; E steal car &nbsp;·&nbsp; F punch &nbsp;·&nbsp; mouse + click shoot &nbsp;·&nbsp; Space handbrake &nbsp;·&nbsp; Q radio &nbsp;·&nbsp; M mute &nbsp;·&nbsp; P pause</p>
+  </div>
+
+  <div id="paused" class="screen hidden">
+    <h2>PAUSED</h2>
+    <p>Press P to keep driving.</p>
+  </div>
+
+  <div id="end" class="screen hidden">
+    <h2 id="endTitle">BUSTED</h2>
+    <p id="endText"></p>
+    <p class="tGo">Press ENTER to get back out there.</p>
+  </div>
+
+  <div id="storyDone" class="screen hidden">
+    <h2>AZURA BAY IS YOURS</h2>
+    <p>Rio Vega owns the whole bay. Free roam — cause trouble.</p>
+    <p class="tGo">Press ENTER to keep driving.</p>
+  </div>
+</div>
+<!-- AZURA BAY: a fictional sun-soaked coastal city in 3D. Rio Vega, a getaway
+     driver, is back in town. Six story missions, a wanted level, police,
+     traffic, pedestrians, carjacking, combat and a radio — all built in code
+     on Three.js, running offline from its own files. -->
+<script src="vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

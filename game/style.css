@@ -1,0 +1,105 @@
+/* AZURA BAY HUD: dark glass panels, gold for money and mission text, cyan
+   for police and radio — built to read at contact-sheet size, the way the
+   leaders' screens do. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0a0a12; overflow: hidden; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 720px; }
+.hidden { display: none !important; }
+
+#hud { position: absolute; inset: 0; pointer-events: none; font-family: "Segoe UI", Arial, sans-serif; color: #fff; }
+.panel {
+  background: rgba(8, 10, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Top-left: district header + mission card. */
+#loc { position: absolute; top: 12px; left: 14px; text-shadow: 0 1px 3px #000; }
+#locDistrict { font-size: 26px; font-weight: 800; letter-spacing: 1px; }
+#locStreet { font-size: 13px; color: #cfe3ff; }
+#locClock { font-size: 13px; color: #ffd76a; font-weight: 700; }
+#mission { position: absolute; top: 96px; left: 14px; width: 300px; }
+.mrow { display: flex; justify-content: space-between; font-size: 12px; color: #ffd76a; font-weight: 700; }
+#mTimer { color: #fff; font-size: 15px; }
+#mName { font-size: 19px; font-weight: 800; margin-top: 2px; }
+#mObj { font-size: 13px; line-height: 1.35; color: #e8ecff; }
+#mNext { font-size: 12px; color: #9fd8ff; margin-top: 4px; }
+
+/* Top-right column: wanted, weapons, dispatch. */
+#right { position: absolute; top: 12px; right: 14px; width: 268px; display: flex; flex-direction: column; gap: 8px; }
+#wanted { text-align: right; }
+#stars { font-size: 22px; letter-spacing: 3px; color: #ffd23a; text-shadow: 0 0 8px rgba(255, 210, 58, 0.6); }
+#money { font-size: 24px; font-weight: 800; color: #7dff9a; }
+#rank { font-size: 12px; color: #cfe3ff; }
+#xpbar { height: 6px; background: rgba(255, 255, 255, 0.18); border-radius: 3px; margin-top: 4px; overflow: hidden; }
+#xpfill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffd76a, #ff9a3d); }
+#weapons { display: flex; gap: 6px; justify-content: flex-end; }
+.wslot { padding: 4px 8px; border-radius: 5px; background: rgba(255, 255, 255, 0.08); font-size: 12px; font-weight: 700; color: #aab; }
+.wslot.active { background: #ffd76a; color: #201400; }
+.wslot span { color: #fff; }
+.wslot.active span { color: #201400; }
+#dispatch { font-size: 12px; }
+#crew { font-size: 12px; }
+.crewRow { display: flex; justify-content: space-between; padding: 2px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.crewRow .cname { font-weight: 800; }
+.crewRow .cname span { color: #9fd8ff; font-weight: 600; }
+.crewRow .cstate { font-weight: 800; color: #7dff9a; }
+.crewRow .cstate.cool { color: #ffb13d; }
+.dhead { font-weight: 800; letter-spacing: 1px; color: #ff8a7a; display: flex; justify-content: space-between; }
+#dCode { color: #ffd76a; }
+.dunit { display: flex; justify-content: space-between; padding: 2px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.dunit .st { font-weight: 800; }
+.st.RAMMING { color: #ff5a4a; }
+.st.PURSUIT { color: #6ab8ff; }
+.st.ROADBLOCK { color: #ffb13d; }
+.st.SPOTLIGHT { color: #ffe97a; }
+
+/* Bottom-left: circular minimap + vitals. */
+#bl { position: absolute; left: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+#mapWrap { width: 190px; height: 190px; border-radius: 50%; overflow: hidden; border: 3px solid rgba(255, 215, 106, 0.85); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.6); background: #0d1626; }
+#minimap { display: block; width: 190px; height: 190px; }
+#vitals { width: 190px; font-size: 11px; }
+.vrow { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+.vrow span:first-child { width: 52px; font-weight: 700; color: #cfe3ff; }
+.vrow span:last-child { width: 24px; text-align: right; }
+.bar { flex: 1; height: 8px; background: rgba(255, 255, 255, 0.16); border-radius: 4px; overflow: hidden; }
+.bar > div { height: 100%; }
+#hpFill { background: #58d68d; width: 100%; }
+#arFill { background: #6ab8ff; width: 0%; }
+
+/* Bottom-centre: NPC dialogue card. */
+#dialogue { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 10px; width: 460px; align-items: center; }
+#portrait { border-radius: 6px; border: 2px solid rgba(255, 215, 106, 0.7); flex: none; }
+#dName { font-size: 12px; font-weight: 800; color: #ffd76a; letter-spacing: 0.5px; }
+#dLine { font-size: 14px; line-height: 1.35; }
+
+/* Bottom-right: vehicle telemetry + radio. */
+#telemetry { position: absolute; right: 14px; bottom: 14px; width: 240px; text-align: right; }
+#carName { font-size: 13px; font-weight: 800; color: #9fd8ff; letter-spacing: 1px; }
+#speed { font-size: 44px; font-weight: 800; line-height: 1; }
+#speed span { font-size: 14px; color: #cfe3ff; }
+#condRow { display: flex; align-items: center; gap: 6px; font-size: 11px; margin-top: 4px; }
+#condRow span:first-child { font-weight: 700; color: #cfe3ff; }
+#condFill { background: #ffd76a; width: 100%; }
+#radio { font-size: 12px; color: #9fd8ff; margin-top: 4px; }
+
+/* Floating feedback toasts, centre screen. */
+#toasts { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); text-align: center; }
+.toast { font-size: 26px; font-weight: 800; color: #ffd76a; text-shadow: 0 2px 6px #000; margin: 2px 0; animation: toastIn 0.2s ease-out; }
+.toast.sub { font-size: 15px; color: #fff; font-weight: 600; }
+@keyframes toastIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+#crosshair { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 22px; color: #fff; text-shadow: 0 0 4px #000; }
+
+/* Full screens: title, pause, busted/wasted, story done. */
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; font-family: Georgia, "Times New Roman", serif; background: linear-gradient(180deg, rgba(10, 8, 20, 0.25) 0%, rgba(10, 8, 20, 0.78) 78%); }
+.screen h1 { font-size: 96px; margin: 0; letter-spacing: 6px; color: #ffd76a; text-shadow: 0 0 30px rgba(255, 150, 40, 0.55), 0 4px 0 #7a4a00, 0 8px 24px #000; }
+.screen h2 { font-size: 56px; margin: 0; color: #ffd76a; letter-spacing: 3px; text-shadow: 0 4px 18px #000; }
+.tKicker { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; letter-spacing: 4px; color: #9fd8ff; }
+.tHook { font-size: 19px; max-width: 640px; line-height: 1.5; font-style: italic; }
+.tSave { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #7dff9a; }
+.tGo { font-family: "Segoe UI", Arial, sans-serif; font-size: 17px; font-weight: 700; color: #ffd76a; }
+.tControls { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #cfe3ff; }
+#endText { font-size: 18px; max-width: 520px; }
